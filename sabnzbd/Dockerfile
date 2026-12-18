@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.1
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -15,16 +15,16 @@ RUN \
     autoconf=2.73-r0 \
     automake=1.18.1-r1 \
     build-base=0.5-r4 \
-    linux-headers=7.0.0-r1 \
-    musl-dev=1.2.6-r3 \
-    py3-pip=26.1.2-r1 \
+    linux-headers=7.2.1-r0 \
+    musl-dev=1.2.6-r7 \
+    py3-pip=26.2.1-r1 \
     python3-dev=3.14.11-r0 \
   \
   && apk add --no-cache \
-    7zip=26.01-r0 \
+    7zip=26.06-r0 \
     nginx=1.30.9-r0 \
-    py3-setuptools=82.0.1-r1 \
-    python3=3.14.10-r2 \
+    py3-setuptools=84.0.0-r0 \
+    python3=3.14.11-r0 \
     unzip=6.0-r16 \
   \
   && curl -J -L -o /tmp/unrar.tar.gz \
