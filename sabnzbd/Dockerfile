@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.0.10
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.1
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -6,25 +6,21 @@ FROM ${BUILD_FROM}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
-ARG SABNZBD_VERSION=5.1.3
+ARG SABNZBD_VERSION=5.2.1
 ARG UNRAR_VERSION=6.2.12
-ARG PAR2CMDLINE_TURBO_VERSION=f94ea31ecce17d19f6931a58c1719a25758ae3a0
 # hadolint ignore=DL3003,DL3042
 RUN \
   apk add --no-cache --virtual .build-dependencies \
-    autoconf=2.73-r0 \
-    automake=1.18.1-r1 \
     build-base=0.5-r4 \
-    linux-headers=7.0.0-r1 \
-    musl-dev=1.2.6-r3 \
-    py3-pip=26.1.2-r0 \
-    python3-dev=3.14.10-r1 \
+    musl-dev=1.2.6-r9 \
+    py3-pip=26.2.1-r1 \
+    python3-dev=3.14.11-r0 \
   \
   && apk add --no-cache \
-    7zip=26.01-r0 \
-    nginx=1.30.6-r0 \
-    py3-setuptools=82.0.1-r1 \
-    python3=3.14.10-r1 \
+    7zip=26.06-r0 \
+    nginx=1.30.9-r0 \
+    py3-setuptools=84.0.0-r0 \
+    python3=3.14.11-r0 \
     unzip=6.0-r16 \
   \
   && curl -J -L -o /tmp/unrar.tar.gz \
@@ -36,20 +32,6 @@ RUN \
   && cd /tmp/unrar \
   && make \
   && install -v -m755 unrar /usr/local/bin \
-  && cd - \
-  \
-  && curl -J -L -o /tmp/par2cmdline-turbo.tar.gz \
-      "https://github.com/animetosho/par2cmdline-turbo/archive/${PAR2CMDLINE_TURBO_VERSION}.tar.gz" \
-  && mkdir -p /tmp/par2cmdline-turbo \
-  && tar zxvf \
-      /tmp/par2cmdline-turbo.tar.gz \
-      --strip 1 -C /tmp/par2cmdline-turbo \
-  \
-  && cd /tmp/par2cmdline-turbo \
-  && ./automake.sh \
-  && ./configure --prefix=/usr \
-  && make \
-  && make install \
   && cd - \
   \
   && curl -J -L -o /tmp/sabnzbd.tar.gz \
