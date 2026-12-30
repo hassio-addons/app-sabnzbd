@@ -10,11 +10,13 @@ server {
 
         proxy_pass http://backend;
         absolute_redirect off;
+        proxy_redirect http://127.0.0.1:8080/ {{ .entry }}/;
         proxy_redirect /sabnzbd/ {{ .entry }}/sabnzbd/;
         proxy_redirect /sabnzbd/wizard/ {{ .entry }}/sabnzbd/wizard/;
 
         sub_filter_once off;
         sub_filter_types *;
+        sub_filter //sabnzbd.org //sabnzbd.org;
         sub_filter /sabnzbd {{ .entry }}/sabnzbd;
     }
 }
