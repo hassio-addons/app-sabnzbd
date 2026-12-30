@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.1
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -16,7 +16,7 @@ RUN \
     automake=1.18.1-r1 \
     build-base=0.5-r4 \
     linux-headers=7.2.1-r0 \
-    musl-dev=1.2.6-r7 \
+    musl-dev=1.2.6-r9 \
     py3-pip=26.2.1-r1 \
     python3-dev=3.14.11-r0 \
   \
