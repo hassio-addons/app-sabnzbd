@@ -8,14 +8,10 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # Setup base
 ARG SABNZBD_VERSION=5.2.1
 ARG UNRAR_VERSION=6.2.12
-ARG PAR2CMDLINE_TURBO_VERSION=f94ea31ecce17d19f6931a58c1719a25758ae3a0
 # hadolint ignore=DL3003,DL3042
 RUN \
   apk add --no-cache --virtual .build-dependencies \
-    autoconf=2.73-r0 \
-    automake=1.18.1-r1 \
     build-base=0.5-r4 \
-    linux-headers=7.2.1-r0 \
     musl-dev=1.2.6-r9 \
     py3-pip=26.2.1-r1 \
     python3-dev=3.14.11-r0 \
@@ -36,20 +32,6 @@ RUN \
   && cd /tmp/unrar \
   && make \
   && install -v -m755 unrar /usr/local/bin \
-  && cd - \
-  \
-  && curl -J -L -o /tmp/par2cmdline-turbo.tar.gz \
-      "https://github.com/animetosho/par2cmdline-turbo/archive/${PAR2CMDLINE_TURBO_VERSION}.tar.gz" \
-  && mkdir -p /tmp/par2cmdline-turbo \
-  && tar zxvf \
-      /tmp/par2cmdline-turbo.tar.gz \
-      --strip 1 -C /tmp/par2cmdline-turbo \
-  \
-  && cd /tmp/par2cmdline-turbo \
-  && ./automake.sh \
-  && ./configure --prefix=/usr \
-  && make \
-  && make install \
   && cd - \
   \
   && curl -J -L -o /tmp/sabnzbd.tar.gz \
