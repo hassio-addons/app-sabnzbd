@@ -28,7 +28,7 @@ RUN \
   && tar zxvf \
       /tmp/unrar.tar.gz \
       -C /tmp \
-  \  
+  \
   && cd /tmp/unrar \
   && make \
   && install -v -m755 unrar /usr/local/bin \
